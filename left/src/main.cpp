@@ -11,7 +11,7 @@ competition Competition;
 
 
 int liftVel = 0;
-int clawVel = 0;
+int toggleVel = 0;
 bool speedToggle = false;
 
 //CHANGING VARS
@@ -72,6 +72,7 @@ int whenStarted1() {
   claw.setStopping(brakeType::hold);
   liftMotors.setVelocity(50, percent);
   liftMotors.setStopping(brakeType::hold);
+  toggleMotors.setStopping(brakeType::hold);
   return 0;
 }
 
@@ -101,6 +102,7 @@ AUTONOMOUS
 int onauton_autoncontrol_0() {
   forward_simple(0.5f);
   backward_simple(1.0f);
+  toggleMotors.spinFor(360, degrees);
   forward_simple(0.5f);
   return 0;
 }
@@ -123,18 +125,19 @@ int ondriver_drivercontrol_0() {
   rightDrive.setVelocity(0, percent);
   liftMotors.setVelocity(0, percent);
   claw.setVelocity(50, percent);
+  toggleMotors.setVelocity(75, percent);
 
   leftDrive.spin(forward);
   rightDrive.spin(forward);
   liftMotors.spin(forward);
-  // claw.spin(forward);
+  // toggleMotors.spin(forward);
 
   //movement loop
   while (true) {
     leftDrive.setVelocity((Controller1.Axis3.position() * move_mod + Controller1.Axis1.position() * turn_mod) * friction_ratio, percent);
     rightDrive.setVelocity((Controller1.Axis3.position() * move_mod - Controller1.Axis1.position() * turn_mod) / friction_ratio, percent);
     liftMotors.setVelocity(liftVel, percent);
-    // claw.setVelocity(clawVel, percent);
+    // toggleMotors.setVelocity(toggleVel, percent);
   wait(5, msec);
   }
   return 0;
@@ -188,14 +191,25 @@ void onevent_Controller1ButtonR2_released_0() {
 
 
 
+void onevent_Controller1ButtonDown_pressed_0() {
+  // toggleVel += 75;
+}
+void onevent_Controller1ButtonDown_released_0() {
+  // toggleVel -= 75;
+}
+void onevent_Controller1ButtonRight_pressed_0() {
+  // toggleVel -= 75;
+  toggleMotors.spinFor(360, degrees);
+}
+void onevent_Controller1ButtonRight_released_0() {
+  // toggleVel += 75;
+}
+
+
+
 void onevent_Controller1ButtonUp_pressed_0() {
 
 }
-
-void onevent_Controller1ButtonDown_pressed_0() {
-
-}
-
 
 void onevent_Controller1ButtonLeft_pressed_0() {
 
@@ -270,6 +284,10 @@ int main() {
   Controller1.ButtonR2.released(onevent_Controller1ButtonR2_released_0);
 
   Controller1.ButtonDown.pressed(onevent_Controller1ButtonDown_pressed_0);
+  Controller1.ButtonDown.released(onevent_Controller1ButtonDown_released_0);
+  Controller1.ButtonRight.pressed(onevent_Controller1ButtonRight_pressed_0);
+  Controller1.ButtonRight.released(onevent_Controller1ButtonRight_released_0);
+
   Controller1.ButtonLeft.pressed(onevent_Controller1ButtonLeft_pressed_0);
   Controller1.ButtonY.pressed(onevent_Controller1ButtonY_pressed_0);
 

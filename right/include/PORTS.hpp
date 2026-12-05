@@ -28,5 +28,9 @@ extern motor liftLeft;
 extern motor liftRight;
 extern motor_group liftMotors;
 
+extern motor toggleLeft;
+extern motor toggleRight;
+extern motor_group toggleMotors;
+
 
 extern motor claw;

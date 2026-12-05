@@ -29,5 +29,8 @@ motor liftLeft(PORT12);
 motor liftRight(PORT17, true);
 motor_group liftMotors(liftLeft, liftRight);
 
+motor toggleLeft(PORT13, true);
+motor toggleRight(PORT14);
+motor_group toggleMotors(toggleLeft, toggleRight);
 
 motor claw(PORT9, true);

@@ -72,6 +72,7 @@ int whenStarted1() {
   claw.setStopping(brakeType::hold);
   liftMotors.setVelocity(50, percent);
   liftMotors.setStopping(brakeType::hold);
+  toggleMotors.setVelocity(75, percent);
   toggleMotors.setStopping(brakeType::hold);
   return 0;
 }
@@ -199,7 +200,7 @@ void onevent_Controller1ButtonDown_released_0() {
 }
 void onevent_Controller1ButtonRight_pressed_0() {
   // toggleVel -= 75;
-  toggleMotors.spinFor(360, degrees);
+  toggleMotors.spinFor(180, degrees);
 }
 void onevent_Controller1ButtonRight_released_0() {
   // toggleVel += 75;

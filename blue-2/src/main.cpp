@@ -70,7 +70,7 @@ int whenStarted1() {
   rightDrive.setVelocity(100, percent);
   claw.setVelocity(100, percent);
   claw.setStopping(brakeType::hold);
-  liftMotors.setVelocity(100, percent);
+  liftMotors.setVelocity(50, percent);
   liftMotors.setStopping(brakeType::hold);
   return 0;
 }
@@ -99,11 +99,9 @@ AUTONOMOUS
 
 
 int onauton_autoncontrol_0() {
-
   forward_simple(0.5f);
   backward_simple(1.0f);
   forward_simple(0.5f);
-
   return 0;
 }
 

@@ -20,13 +20,13 @@ motor left_front_drive(PORT6, true);
 motor left_back_drive(PORT5, true);
 motor_group leftDrive(left_front_drive, left_back_drive);
 
-motor right_front_drive(PORT2);
+motor right_front_drive(PORT8);
 motor right_back_drive(PORT3);
 motor_group rightDrive(right_front_drive, right_back_drive);
 
 
-motor liftLeft(PORT8);
-motor liftRight(PORT16, true);
+motor liftLeft(PORT17);
+motor liftRight(PORT13, true);
 motor_group liftMotors(liftLeft, liftRight);
 
 
